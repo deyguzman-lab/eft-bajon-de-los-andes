@@ -4,12 +4,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<<BorderPane prefHeight="580.0" prefWidth="1020.0" stylesheets="@estilos.css"
-             xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
-             fx:controller="cl.duoc.bajondelosandes.eftbajondelosandes.controller.PrincipalController">
+<BorderPane prefHeight="580.0" prefWidth="1020.0" stylesheets="@estilos.css"
+            xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="cl.duoc.bajondelosandes.eftbajondelosandes.controller.PrincipalController">
 
-
-<top>
+    <top>
         <VBox styleClass="header-panel" spacing="4">
             <Label text="🍔 Food Truck El Bajón de los Andes - Gestión de Pedidos KDS" styleClass="header-title"/>
             <Label text="Control de comandas en caja, cocina y cálculo polimórfico" styleClass="header-subtitle"/>
