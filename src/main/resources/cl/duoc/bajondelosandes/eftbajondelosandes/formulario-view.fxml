@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" prefWidth="480" stylesheets="@estilos.css"
+      xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+      fx:controller="cl.duoc.bajondelosandes.eftbajondelosandes.controller.FormularioController">
+
+    <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+
+    <Label fx:id="lblTituloFormulario" text="Registrar Nuevo Pedido" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #b71c1c;"/>
+    <Separator/>
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="155"/>
+            <ColumnConstraints prefWidth="265"/>
+        </columnConstraints>
+
+        <Label text="Código Pedido (BAJ-001):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: BAJ-003" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de Pedido:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" prefWidth="265" onAction="#onCambioTipo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Producto Principal:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbProducto" prefWidth="265" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Cantidad (1 - 20):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCantidad" promptText="Ej: 2" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Precio Base ($):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrecioBase" promptText="Entre 2000 y 15000" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Estado KDS:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="265" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <TitledPane text="Datos del Cliente Asociado" collapsible="false">
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="145"/>
+                <ColumnConstraints prefWidth="255"/>
+            </columnConstraints>
+            <Label text="RUT Cliente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtRutCliente" promptText="Ej: 19.456.789-2" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nombre Completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombreCliente" promptText="Nombre y apellido" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTelefonoCliente" promptText="Ej: 987654321" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <TitledPane text="Atributos Específicos por Tipo" collapsible="false">
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="145"/>
+                <ColumnConstraints prefWidth="255"/>
+            </columnConstraints>
+            <Label text="N° Buzzer (1 - 50):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtBuzzer" promptText="Solo Pedido Estándar" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Tipo de Empaque:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbEmpaque" prefWidth="255" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Cant. Extras (0 - 5):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtExtras" promptText="Solo Pedido Personalizado (+$800 c/u)" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Nivel de Picante:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbPicante" prefWidth="255" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cerrarVentana" styleClass="btn-secondary"/>
+        <Button text="Guardar Pedido" onAction="#guardarPedido" styleClass="btn-primary"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="580.0" prefWidth="920.0" stylesheets="@estilos.css"
+            xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="cl.duoc.bajondelosandes.eftbajondelosandes.controller.PrincipalController">
+
+    <top>
+        <VBox styleClass="header-panel" spacing="4">
+            <Label text="🍔 Food Truck El Bajón de los Andes - Gestión de Pedidos KDS" styleClass="header-title"/>
+            <Label text="Control de comandas en caja, cocina y cálculo polimórfico" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtBuscar" promptText="Filtrar por código (BAJ-001), RUT o nombre de cliente..." prefWidth="360"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nuevo Pedido" onAction="#abrirFormularioCrear" styleClass="btn-primary"/>
+                <Button text="Editar Seleccionado" onAction="#abrirFormularioEditar" styleClass="btn-warning"/>
+                <Button text="Ticket Cocina" onAction="#verTicketCocina" styleClass="btn-secondary"/>
+                <Button text="Eliminar" onAction="#eliminarPedido" styleClass="btn-danger"/>
+            </HBox>
+
+            <TableView fx:id="tablaPedidos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                    <TableColumn fx:id="colTipo" text="Tipo Pedido" prefWidth="125"/>
+                    <TableColumn fx:id="colProducto" text="Producto" prefWidth="120"/>
+                    <TableColumn fx:id="colCantidad" text="Cant." prefWidth="60"/>
+                    <TableColumn fx:id="colCliente" text="Cliente Asociado" prefWidth="210"/>
+                    <TableColumn fx:id="colEstado" text="Estado KDS" prefWidth="130"/>
+                    <TableColumn fx:id="colTotal" text="Total ($)" prefWidth="110"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label fx:id="lblResumen" text="Total pedidos registrados: 0" style="-fx-font-weight: bold; -fx-text-fill: #37474f;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
