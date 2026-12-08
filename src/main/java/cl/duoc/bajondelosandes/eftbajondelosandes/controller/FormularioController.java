@@ -35,12 +35,13 @@ public class FormularioController {
     public void initialize() {
         cmbTipo.getItems().addAll("ESTANDAR", "PERSONALIZADO");
         cmbProducto.getItems().addAll(Pedido.PRODUCTOS_VALIDOS);
-        cmbEstado.getItems().addAll(Pedido.ESTADOS_VALIDOS);
         cmbEmpaque.getItems().addAll(PedidoEstandar.EMPAQUES_VALIDOS);
         cmbPicante.getItems().addAll(PedidoPersonalizado.PICANTES_VALIDOS);
 
         cmbTipo.setValue("ESTANDAR");
+        cmbEstado.getItems().add("Recibido");
         cmbEstado.setValue("Recibido");
+        cmbEstado.setDisable(true);
         onCambioTipo();
     }
 
@@ -52,12 +53,20 @@ public class FormularioController {
             this.modoEdicion = true;
             lblTituloFormulario.setText("Editar Pedido " + pedidoEditar.getCodigoPedido());
             txtCodigo.setText(pedidoEditar.getCodigoPedido());
-            txtCodigo.setDisable(true); // C5: No editable una vez creado
+            txtCodigo.setDisable(true);
 
             cmbTipo.setValue(pedidoEditar.getTipoPedido());
             cmbProducto.setValue(pedidoEditar.getProductoPrincipal());
             txtCantidad.setText(String.valueOf(pedidoEditar.getCantidad()));
             txtPrecioBase.setText(String.valueOf(pedidoEditar.getPrecioBase()));
+
+            cmbEstado.setDisable(false);
+            cmbEstado.getItems().clear();
+            int idxActual = Pedido.ESTADOS_VALIDOS.indexOf(pedidoEditar.getEstado());
+            cmbEstado.getItems().add(pedidoEditar.getEstado());
+            if (idxActual + 1 < Pedido.ESTADOS_VALIDOS.size()) {
+                cmbEstado.getItems().add(Pedido.ESTADOS_VALIDOS.get(idxActual + 1));
+            }
             cmbEstado.setValue(pedidoEditar.getEstado());
 
             txtRutCliente.setText(pedidoEditar.getCliente().getRut());

@@ -84,6 +84,10 @@ public class PrincipalController {
             mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida", "Seleccione un pedido de la tabla para editar.");
             return;
         }
+        if ("Entregado".equals(seleccionado.getEstado())) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Acción bloqueada (Regla R1)", "Los pedidos en estado 'Entregado' no pueden editarse.");
+            return;
+        }
         abrirModal(seleccionado);
     }
 
@@ -123,6 +127,10 @@ public class PrincipalController {
             mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida", "Seleccione un pedido de la tabla para eliminar.");
             return;
         }
+        if ("Entregado".equals(seleccionado.getEstado())) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Acción bloqueada (Regla R1)", "Los pedidos en estado 'Entregado' no pueden eliminarse.");
+            return;
+        }
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
                 "¿Está seguro de eliminar el pedido " + seleccionado.getCodigoPedido() + "?", ButtonType.YES, ButtonType.NO);
         Optional<ButtonType> res = confirm.showAndWait();
@@ -130,7 +138,7 @@ public class PrincipalController {
             try {
                 repository.eliminarPedido(seleccionado.getCodigoPedido());
                 recargarTabla();
-            } catch (PersistenciaException e) {
+            } catch (Exception e) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error al eliminar", e.getMessage());
             }
         }
