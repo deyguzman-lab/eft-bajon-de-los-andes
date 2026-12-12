@@ -44,6 +44,14 @@ public class PrincipalController {
         colCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().toString()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
         colTotal.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().calcularTotal()).asObject());
+        colTotal.setCellFactory(col -> new TableCell<>() {
+            @Override
+            protected void updateItem(Integer valor, boolean empty) {
+                super.updateItem(valor, empty);
+                setText(empty || valor == null ? null : String.format("$%,d", valor).replace(',', '.'));
+            }
+        });
+
 
         FilteredList<Pedido> listaFiltrada = new FilteredList<>(listaMaster, p -> true);
         txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> {
