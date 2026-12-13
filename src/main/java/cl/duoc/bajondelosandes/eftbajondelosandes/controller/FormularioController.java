@@ -89,10 +89,19 @@ public class FormularioController {
         boolean esEstandar = "ESTANDAR".equals(cmbTipo.getValue());
         txtBuzzer.setDisable(!esEstandar);
         cmbEmpaque.setDisable(!esEstandar);
+        if (!esEstandar) {
+            txtBuzzer.clear();
+            cmbEmpaque.setValue(null);
+        }
 
         txtExtras.setDisable(esEstandar);
         cmbPicante.setDisable(esEstandar);
+        if (esEstandar) {
+            txtExtras.clear();
+            cmbPicante.setValue(null);
+        }
     }
+
 
     @FXML
     private void guardarPedido() {
