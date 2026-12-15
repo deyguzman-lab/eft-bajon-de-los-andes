@@ -26,6 +26,21 @@ public abstract class Pedido implements Comandable {
         setCliente(cliente);
     }
 
+    public boolean coincideCon(String filtro) {
+        if (filtro == null || filtro.trim().isEmpty()) {
+            return true;
+        }
+        String f = filtro.trim().toLowerCase();
+        return codigoPedido.toLowerCase().contains(f)
+                || cliente.getRut().toLowerCase().contains(f)
+                || cliente.getNombreCompleto().toLowerCase().contains(f);
+    }
+
+    public boolean coincideCon(String filtro, String tipo) {
+        boolean tipoCoincide = tipo == null || tipo.isEmpty() || "Todos".equals(tipo) || tipo.equals(getTipoPedido());
+        return tipoCoincide && coincideCon(filtro);
+    }
+
     public abstract int calcularTotal();
     public abstract String getTipoPedido();
 

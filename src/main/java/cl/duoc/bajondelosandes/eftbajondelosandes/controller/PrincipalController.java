@@ -1,6 +1,8 @@
 package cl.duoc.bajondelosandes.eftbajondelosandes.controller;
 
 import cl.duoc.bajondelosandes.eftbajondelosandes.HelloApplication;
+import cl.duoc.bajondelosandes.eftbajondelosandes.dao.ClienteDAOImpl;
+import cl.duoc.bajondelosandes.eftbajondelosandes.dao.PedidoDAOImpl;
 import cl.duoc.bajondelosandes.eftbajondelosandes.exception.PersistenciaException;
 import cl.duoc.bajondelosandes.eftbajondelosandes.model.Pedido;
 import cl.duoc.bajondelosandes.eftbajondelosandes.repository.PedidoRepository;
@@ -32,7 +34,7 @@ public class PrincipalController {
     @FXML private TableColumn<Pedido, Integer> colTotal;
     @FXML private Label lblResumen;
 
-    private final PedidoRepository repository = new PedidoRepository();
+    private final PedidoRepository repository = new PedidoRepository(new PedidoDAOImpl(), new ClienteDAOImpl());
     private final ObservableList<Pedido> listaMaster = FXCollections.observableArrayList();
 
     @FXML
@@ -56,10 +58,7 @@ public class PrincipalController {
         FilteredList<Pedido> listaFiltrada = new FilteredList<>(listaMaster, p -> true);
         txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> {
             String filtro = (newVal == null) ? "" : newVal.trim().toLowerCase();
-            listaFiltrada.setPredicate(p -> filtro.isEmpty()
-                    || p.getCodigoPedido().toLowerCase().contains(filtro)
-                    || p.getCliente().getRut().toLowerCase().contains(filtro)
-                    || p.getCliente().getNombreCompleto().toLowerCase().contains(filtro));
+            listaFiltrada.setPredicate(p -> p.coincideCon(filtro));
             actualizarResumen(listaFiltrada.size());
         });
 
@@ -125,6 +124,7 @@ public class PrincipalController {
         }
         mostrarAlerta(Alert.AlertType.INFORMATION, "Ticket Cocina KDS", seleccionado.generarTicketCocina()
                 + "\nCliente: " + seleccionado.getCliente().toString()
+                + " - pedidos registrados: " + seleccionado.getCliente().cantidadPedidos()
                 + "\nTotal a cobrar: $" + seleccionado.calcularTotal());
     }
 

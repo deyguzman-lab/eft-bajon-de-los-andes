@@ -37,7 +37,9 @@ public class PedidoDAOImpl implements PedidoDAO {
                 ps.setInt(10, per.getCantidadExtras());
                 ps.setString(11, per.getNivelPicante());
             }
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se registró ninguna fila al insertar el pedido " + pedido.getCodigoPedido() + ".");
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al registrar el pedido en la base de datos.", e);
         }
@@ -69,7 +71,9 @@ public class PedidoDAOImpl implements PedidoDAO {
                 ps.setString(10, per.getNivelPicante());
             }
             ps.setString(11, pedido.getCodigoPedido());
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se actualizó ninguna fila: el pedido " + pedido.getCodigoPedido() + " no existe.");
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al actualizar el pedido.", e);
         }
@@ -81,7 +85,9 @@ public class PedidoDAOImpl implements PedidoDAO {
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, codigoPedido);
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                throw new PersistenciaException("No se eliminó ninguna fila: el pedido " + codigoPedido + " no existe.");
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al eliminar el pedido.", e);
         }

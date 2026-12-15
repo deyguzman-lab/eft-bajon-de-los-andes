@@ -20,7 +20,9 @@ public class ClienteDAOImpl implements ClienteDAO {
             ps.setString(1, cliente.getRut());
             ps.setString(2, cliente.getNombreCompleto());
             ps.setString(3, cliente.getTelefono());
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0 && buscarPorRut(cliente.getRut()) == null) {
+                throw new PersistenciaException("No se pudo guardar el cliente " + cliente.getRut() + ".");
+            }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al guardar el cliente en la base de datos.", e);
         }

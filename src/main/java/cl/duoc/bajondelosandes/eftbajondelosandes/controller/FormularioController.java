@@ -106,17 +106,17 @@ public class FormularioController {
     @FXML
     private void guardarPedido() {
         try {
-            int cantidad = Integer.parseInt(txtCantidad.getText().trim());
-            int precioBase = Integer.parseInt(txtPrecioBase.getText().trim());
+            int cantidad = leerEntero(txtCantidad, "Cantidad");
+            int precioBase = leerEntero(txtPrecioBase, "Precio base");
             Cliente cliente = new Cliente(txtRutCliente.getText(), txtNombreCliente.getText(), txtTelefonoCliente.getText());
 
             Pedido pedido;
             if ("ESTANDAR".equals(cmbTipo.getValue())) {
-                int buzzer = Integer.parseInt(txtBuzzer.getText().trim());
+                int buzzer = leerEntero(txtBuzzer, "N° de buzzer");
                 pedido = new PedidoEstandar(txtCodigo.getText(), cmbProducto.getValue(), cantidad, precioBase,
                         cmbEstado.getValue(), cliente, buzzer, cmbEmpaque.getValue());
             } else {
-                int extras = Integer.parseInt(txtExtras.getText().trim());
+                int extras = leerEntero(txtExtras, "Cantidad de extras");
                 pedido = new PedidoPersonalizado(txtCodigo.getText(), cmbProducto.getValue(), cantidad, precioBase,
                         cmbEstado.getValue(), cliente, extras, cmbPicante.getValue());
             }
@@ -129,10 +129,20 @@ public class FormularioController {
 
             principalController.recargarTabla();
             cerrarVentana();
-        } catch (NumberFormatException e) {
-            mostrarError("Verifique que cantidad, precio base, buzzer o extras sean números enteros válidos.");
         } catch (ValidacionException | PersistenciaException e) {
             mostrarError(e.getMessage());
+        }
+    }
+
+    private int leerEntero(TextField campo, String nombre) throws ValidacionException {
+        String texto = campo.getText() == null ? "" : campo.getText().trim();
+        if (texto.isEmpty()) {
+            throw new ValidacionException("El campo '" + nombre + "' es obligatorio.");
+        }
+        try {
+            return Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            throw new ValidacionException("El campo '" + nombre + "' debe ser un número entero (sin puntos ni letras).");
         }
     }
 
